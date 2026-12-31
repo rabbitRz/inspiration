@@ -1,0 +1,8 @@
+# 品牌/零售商产品图仅限内部参考，不进公开仓库
+seven-sins-game/reference/characters/images/*
+!seven-sins-game/reference/characters/images/commons_*
+# 过程文件
+seven-sins-game/comic/ep01/draft_v1/
+seven-sins-game/comic/ep01/clips/
+seven-sins-game/characters/v*/
+seven-sins-game/characters_work_*/
