@@ -1,0 +1,23 @@
+# 中间稿和备份，不推送
+comic/ep01/draft_v1/
+comic/ep01/clips/
+comic/ep01/v2/
+comic/ep01/v3_work/
+comic/ep01/v3/
+comic/ep01/v4_work/
+comic/ep01/v[0-9]*/
+comic/ep01/*_work/
+characters/v1/
+characters/v2/
+characters/v3/
+characters/v4/
+characters_work_v3/
+# 品牌/零售商产品图，仅内部参考
+reference/characters/images/blackdiamond_crag_half_finger_gloves.jpg
+reference/characters/images/evo_arcteryx_beta_ar_jacket.png
+reference/characters/images/garmin_instinct_2_solar.jpg
+reference/characters/images/mistymountain_full_body_harness.png
+reference/characters/images/outdoorgearlab_patagonia_torrentshell.jpg
+reference/characters/images/salomon_quest_4_gtx.png
+reference/characters/images/suunto_vertical_2_black.jpg
+reference/characters/images/thenorthface_mono_mountain_jacket.png

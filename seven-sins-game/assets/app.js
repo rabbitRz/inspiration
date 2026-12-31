@@ -1,57 +1,6 @@
 (() => {
   "use strict";
 
-  const DEFAULT_PANELS = [
-    {
-      "src": "ep01_01.png",
-      "caption": "旁白：一年没怎么出门的李瑞丽，被一张「八十米高空滑索免费体验」的传单拽出了门。"
-    },
-    {
-      "src": "ep01_02.png",
-      "caption": "李瑞丽：「八十米……好耶。」"
-    },
-    {
-      "src": "ep01_03.png",
-      "caption": "系统：「攻略游戏已绑定。新手关：在灯全部熄灭前离开游戏场。」"
-    },
-    {
-      "src": "ep01_04.png",
-      "caption": "李瑞丽：「别、别看我啊！」"
-    },
-    {
-      "src": "ep01_05.png",
-      "caption": "规则牌：「一、不要走楼梯。二、出口在最高处。」"
-    },
-    {
-      "src": "ep01_06.png",
-      "caption": "李瑞丽：「怕鬼可以……怕高？不存在的！」"
-    },
-    {
-      "src": "ep01_07.png",
-      "caption": "（八十米高的塔顶，滑索伸向城市灯光。她腿在发抖，却笑了。）"
-    },
-    {
-      "src": "ep01_08.png",
-      "caption": "李瑞丽：「啊——哈哈哈哈！」"
-    },
-    {
-      "src": "ep01_09.png",
-      "caption": "系统：「新手关通关。通关记录：1。」"
-    },
-    {
-      "src": "ep01_10.png",
-      "caption": "系统：「检测到通关者。神明游戏，已绑定。」"
-    },
-    {
-      "src": "ep01_11.png",
-      "caption": "系统：「每月一个副本，共七宗罪。失败将抹消通关记录。记录归零者，死亡。」李瑞丽：「……开什么玩笑。」"
-    },
-    {
-      "src": "ep01_12.png",
-      "caption": "系统：「第一月·暴食——极致欢乐。」"
-    }
-  ];
-
   const list = document.getElementById("panels");
   const reader = document.getElementById("reader");
   const count = document.getElementById("reader-count");
@@ -60,25 +9,39 @@
   const backTop = document.getElementById("back-top");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  function getCaptions(panel) {
+    const value = Array.isArray(panel.captions) ? panel.captions : [panel.caption];
+    return value.flatMap((line) => {
+      if (typeof line === "string") return line.split(/\r?\n/);
+      if (line && typeof line.text === "string") return [line.speaker ? line.speaker + "：" + line.text : line.text];
+      return [];
+    }).map((line) => line.trim()).filter(Boolean);
+  }
+
   function createPanel(panel, index) {
     const number = index + 1;
     const label = "第" + number + "格";
-    const caption = typeof panel.caption === "string" ? panel.caption.trim() : "";
+    const lines = getCaptions(panel);
+    const caption = lines.join("\n");
 
     const item = document.createElement("li");
     item.className = "panel";
+    item.id = "panel-" + number;
+    item.tabIndex = -1;
 
     const figure = document.createElement("figure");
     const frame = document.createElement("div");
     frame.className = "panel-frame";
+    const picture = document.createElement("picture");
     figure.appendChild(frame);
+    frame.appendChild(picture);
 
     const img = document.createElement("img");
     img.loading = "lazy";
     img.decoding = "async";
     img.width = 720;
     img.height = 1280;
-    img.alt = caption || label;
+    img.alt = panel.alt || label;
 
     function showPlaceholder() {
       if (frame.classList.contains("is-missing")) return;
@@ -107,22 +70,52 @@
       frame.appendChild(placeholder);
     }
 
-    img.addEventListener("error", showPlaceholder, { once: true });
-
-    if (caption) {
+    if (lines.length) {
       const figcaption = document.createElement("figcaption");
       figcaption.className = "panel-caption";
-      figcaption.textContent = caption;
-      frame.appendChild(img);
+      for (const line of lines) {
+        const row = document.createElement("span");
+        row.className = "caption-line";
+        const match = line.match(/^([^：:]{1,12})([：:])(.*)$/);
+        if (match) {
+          const speaker = document.createElement("strong");
+          speaker.className = "caption-speaker";
+          speaker.textContent = match[1] + match[2];
+          row.append(speaker, document.createTextNode(match[3]));
+        } else {
+          row.textContent = line;
+        }
+        figcaption.appendChild(row);
+      }
       figure.appendChild(figcaption);
-    } else {
-      frame.appendChild(img);
     }
 
     item.appendChild(figure);
 
     try {
       const url = new URL(panel.src, new URL("./comic/ep01/", location.href));
+      let source = null;
+      if (/\.png$/i.test(panel.src)) {
+        const webp = new URL(url.href);
+        webp.pathname = webp.pathname.replace(/\.png$/i, ".webp");
+        source = document.createElement("source");
+        source.type = "image/webp";
+        source.srcset = webp.href;
+        picture.appendChild(source);
+      }
+
+      img.addEventListener("error", () => {
+        // 浏览器不会在 WebP 加载失败时自动切换到 PNG，因此手动回退。
+        if (source && img.currentSrc === source.srcset) {
+          source.remove();
+          source = null;
+          img.src = url.href;
+          return;
+        }
+        showPlaceholder();
+      });
+
+      picture.appendChild(img);
       img.src = url.href;
     } catch {
       showPlaceholder();
@@ -138,18 +131,17 @@
     updateScroll();
   }
 
-  async function loadPanels() {
-    try {
-      const response = await fetch("./comic/ep01/panels.json", { cache: "no-cache" });
-      if (!response.ok) throw new Error("无法读取漫画数据");
-      const data = await response.json();
-      if (!Array.isArray(data) || !data.every((p) => p && typeof p.src === "string" && p.src.trim())) {
-        throw new Error("漫画数据格式不正确");
-      }
-      render(data);
-    } catch {
-      render(DEFAULT_PANELS);
-    }
+  const skipToFirst = document.getElementById("skip-to-first");
+  if (skipToFirst) {
+    skipToFirst.addEventListener("click", (event) => {
+      const first = document.getElementById("panel-1");
+      if (!first) return;
+      event.preventDefault();
+      const video = document.querySelector(".episode-video video");
+      if (video && !video.paused) video.pause();
+      first.focus({ preventScroll: true });
+      first.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+    });
   }
 
   let lastScrollY = 0;
@@ -211,5 +203,9 @@
   if ("ResizeObserver" in window) new ResizeObserver(scheduleUpdate).observe(reader);
 
   updateScroll();
-  loadPanels();
+  render(Array.isArray(window.EP01_PANELS) ? window.EP01_PANELS : []);
+  if (/^#panel-\d+$/.test(location.hash)) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+  }
 })();

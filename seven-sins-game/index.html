@@ -9,6 +9,8 @@
   <title>七宗罪·神明游戏｜第一集 · 绑定</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120e0e'/%3E%3Cpath d='M16 3L28 16 16 29 4 16Z' fill='none' stroke='%23f2b866' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f2b866'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/style.css">
+  <!-- 字幕只改 story/ep01-captions.json，然后运行 python3 tools/build-panels.py 生成 comic/ep01/panels.js。更换 PNG 漫画后，在项目根目录运行 python3 tools/make-webp.py 重新生成 WebP。 -->
+  <script src="./comic/ep01/panels.js" defer></script>
   <script src="./assets/app.js" defer></script>
 </head>
 <body id="top">
@@ -91,8 +93,8 @@
         <ol class="rule-list">
           <li><strong>进入副本</strong><span>每月 1 号零点，强制进入当月副本。</span></li>
           <li><strong>通关</strong><span>通关记录 +1，获得一个月存活期。</span></li>
-          <li><strong>失败</strong><span>从全部历史记录中随机抹消一条（攻略游戏那条也算），被抹消的副本难度提升。</span></li>
-          <li><strong>补关</strong><span>失败的副本和被抹消的副本都必须之后重新通过，和当月新副本一起算。</span></li>
+          <li><strong>失败</strong><span>从全部历史记录中随机抹消一条（攻略游戏那条也算），被抹消的副本难度提升。<small class="rule-note">注：攻略游戏是第一个游戏，也是新手关，通关后获得第一条通关记录并被神明游戏绑定。</small></span></li>
+          <li><strong>补关</strong><span>失败的副本和被抹消的副本都必须之后重新通过，和当月新副本一起算。<small class="rule-note">注：补关意味着闯关失败或通关记录被抹消后，必须重新通过相应的副本。</small></span></li>
           <li class="rule-danger"><strong>死亡</strong><span>通关记录归零，立即死亡。</span></li>
           <li class="rule-danger"><strong>攻略游戏</strong><span>攻略游戏阶段失败，直接死亡；若被抹消的是攻略游戏记录，补关失败同样直接死亡。</span></li>
           <li class="rule-final"><strong>解绑</strong><span>七个副本全部通关即可解绑，胜者可向神明提出三个愿望。</span></li>
@@ -129,14 +131,14 @@
 
             <ul class="branches" role="list">
               <li class="branch">
-                <span class="branch-label yes">是</span>
+                <span class="branch-label yes">通关：是</span>
                 <div class="down down-short" aria-hidden="true"></div>
                 <div class="node node-success">通关记录 +1</div>
                 <div class="down" aria-hidden="true"></div>
                 <div class="node node-success">进入下个月</div>
               </li>
               <li class="branch">
-                <span class="branch-label no">否</span>
+                <span class="branch-label no">通关：否</span>
                 <div class="down down-short" aria-hidden="true"></div>
                 <div class="node node-fail">随机抹消 1 条记录，难度提升</div>
                 <div class="down" aria-hidden="true"></div>
@@ -144,12 +146,12 @@
 
                 <ul class="branches branches-inner" role="list">
                   <li class="branch">
-                    <span class="branch-label no">是</span>
+                    <span class="branch-label no">记录为 0：是</span>
                     <div class="down down-short" aria-hidden="true"></div>
                     <div class="node node-death">死亡</div>
                   </li>
                   <li class="branch">
-                    <span class="branch-label yes">否</span>
+                    <span class="branch-label yes">记录为 0：否</span>
                     <div class="down down-short" aria-hidden="true"></div>
                     <div class="node node-retry">进入下个月<br><span>（补关 + 新副本）</span></div>
                   </li>
@@ -178,6 +180,7 @@
         </video>
         <figcaption>动态漫版 · 约 57 秒 · 无声，带字幕。也可以继续往下逐格阅读。</figcaption>
       </figure>
+      <p class="skip-video"><a class="button button-secondary" id="skip-to-first" href="#panel-1">跳到第 1 格 <span aria-hidden="true">↓</span></a></p>
       <ol class="panels" id="panels" role="list" aria-label="第一集漫画"></ol>
       <noscript><p class="noscript">请启用浏览器脚本后阅读漫画。</p></noscript>
       <p class="reader-end" id="reader-end">第一集结束</p>
