@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="胆小怕鬼、却热爱高空刺激的李瑞丽，走进一家新开的极限运动馆「游戏场」，从此被卷入神明的七宗罪游戏。">
+  <meta name="theme-color" content="#120e0e">
+  <meta name="color-scheme" content="dark">
+  <title>七宗罪·神明游戏｜第一集 · 绑定</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120e0e'/%3E%3Cpath d='M16 3L28 16 16 29 4 16Z' fill='none' stroke='%23f2b866' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f2b866'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#reader">跳到漫画正文</a>
+  <div class="progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span>神明游戏 · 连载漫剧</p>
+        <h1>七宗罪<span class="title-dot">·</span><wbr><span class="title-accent">神明游戏</span></h1>
+        <p class="subtitle">第一集 · 绑定</p>
+        <p class="intro">胆小怕鬼、却热爱高空刺激的李瑞丽，走进一家新开的极限运动馆「游戏场」，从此被卷入神明的七宗罪游戏。</p>
+        <nav class="hero-actions" aria-label="页面导航">
+          <a class="button button-primary" href="#rules">查看游戏规则 <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#reader">开始阅读 <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <defs>
+            <radialGradient id="glow">
+              <stop offset="0" stop-color="#ffba62" stop-opacity=".42"/>
+              <stop offset=".45" stop-color="#b94d24" stop-opacity=".2"/>
+              <stop offset="1" stop-color="#120e0e" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="door" x1="210" y1="90" x2="210" y2="380" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f7c77e" stop-opacity=".85"/>
+              <stop offset=".35" stop-color="#a34825" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#2b1411" stop-opacity=".9"/>
+            </linearGradient>
+            <linearGradient id="fade" x1="210" y1="280" x2="210" y2="420" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#120e0e" stop-opacity="0"/>
+              <stop offset="1" stop-color="#120e0e"/>
+            </linearGradient>
+          </defs>
+          <circle cx="210" cy="205" r="205" fill="url(#glow)"/>
+          <circle cx="210" cy="205" r="170" stroke="#d99552" stroke-opacity=".32"/>
+          <circle cx="210" cy="205" r="153" stroke="#d99552" stroke-opacity=".22" stroke-dasharray="2 8"/>
+          <circle cx="210" cy="205" r="190" stroke="#d99552" stroke-opacity=".16"/>
+          <path d="M210 35L329 329L64 147H356L91 329Z" stroke="#e6a861" stroke-opacity=".16"/>
+          <path d="M119 390V181C119 124 158 83 210 53C262 83 301 124 301 181V390" fill="#1c1211" stroke="#e8b272" stroke-opacity=".75" stroke-width="1.5"/>
+          <path d="M135 390V183C135 133 166 100 210 72C254 100 285 133 285 183V390" stroke="#e8b272" stroke-opacity=".35"/>
+          <path d="M151 390V187C151 145 174 116 210 94C246 116 269 145 269 187V390Z" fill="url(#door)" stroke="#f2bd7d" stroke-opacity=".8"/>
+          <path d="M210 94V390M151 240H269M151 310H269" stroke="#241310" stroke-opacity=".55"/>
+          <path d="M164 210C185 178 235 178 256 210C235 242 185 242 164 210Z" fill="#241310" stroke="#ffe0ab" stroke-width="1.5"/>
+          <circle cx="210" cy="210" r="13" fill="#ffda9e"/>
+          <ellipse cx="210" cy="210" rx="4" ry="12" fill="#241310"/>
+          <g fill="#f2bd7d">
+            <circle cx="210" cy="35" r="4"/>
+            <circle cx="342.9" cy="99" r="4"/>
+            <circle cx="375.5" cy="242.8" r="4"/>
+            <circle cx="283.8" cy="358.2" r="4"/>
+            <circle cx="136.2" cy="358.2" r="4"/>
+            <circle cx="44.5" cy="242.8" r="4"/>
+            <circle cx="77.1" cy="99" r="4"/>
+          </g>
+          <path d="M0 390L119 350H301L420 390M35 420L160 365M122 420L184 365M298 420L236 365M385 420L260 365" stroke="#d99552" stroke-opacity=".35"/>
+          <rect y="330" width="420" height="90" fill="url(#fade)"/>
+        </svg>
+      </div>
+    </div>
+    <ul class="sins" aria-label="七宗罪副本">
+      <li class="current">暴食</li><li>嫉妒</li><li>愤怒</li><li>怠惰</li><li>贪婪</li><li>色欲</li><li>傲慢</li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="rules section" id="rules" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">入场须知</p>
+          <h2 id="rules-title">游戏规则</h2>
+          <p>请在进入副本前阅读。神明游戏共有七个副本，每月一个，第一个月是暴食。</p>
+        </div>
+
+        <ol class="rule-list">
+          <li><strong>进入副本</strong><span>每月 1 号零点，强制进入当月副本。</span></li>
+          <li><strong>通关</strong><span>通关记录 +1，获得一个月存活期。</span></li>
+          <li><strong>失败</strong><span>从全部历史记录中随机抹消一条（攻略游戏那条也算），被抹消的副本难度提升。</span></li>
+          <li><strong>补关</strong><span>失败的副本和被抹消的副本都必须之后重新通过，和当月新副本一起算。</span></li>
+          <li class="rule-danger"><strong>死亡</strong><span>通关记录归零，立即死亡。</span></li>
+          <li class="rule-danger"><strong>攻略游戏</strong><span>攻略游戏阶段失败，直接死亡；若被抹消的是攻略游戏记录，补关失败同样直接死亡。</span></li>
+          <li class="rule-final"><strong>解绑</strong><span>七个副本全部通关即可解绑，胜者可向神明提出三个愿望。</span></li>
+        </ol>
+
+        <h3 class="subheading">两种通关方式</h3>
+        <div class="ways">
+          <article class="way way-submit">
+            <div class="way-mark" aria-hidden="true">罪</div>
+            <div>
+              <h4>归顺</h4>
+              <p>向本副本的罪屈服，能通关，但留下罪印、失去一部分自我。</p>
+            </div>
+          </article>
+          <article class="way way-light">
+            <div class="way-mark" aria-hidden="true">光</div>
+            <div>
+              <h4>找到隐藏的光明</h4>
+              <p>真结局，无代价。</p>
+            </div>
+          </article>
+        </div>
+
+        <figure class="flowchart" aria-labelledby="flow-title">
+          <figcaption>
+            <h3 class="subheading" id="flow-title">通关与失败惩罚流程</h3>
+            <p>以下为神明游戏的一般结算流程；攻略游戏及其补关按第 6 条规则处理。</p>
+          </figcaption>
+
+          <div class="flow">
+            <div class="node node-start">进入副本</div>
+            <div class="down" aria-hidden="true"></div>
+            <div class="node node-decision"><span>是否通关？</span></div>
+
+            <ul class="branches" role="list">
+              <li class="branch">
+                <span class="branch-label yes">是</span>
+                <div class="down down-short" aria-hidden="true"></div>
+                <div class="node node-success">通关记录 +1</div>
+                <div class="down" aria-hidden="true"></div>
+                <div class="node node-success">进入下个月</div>
+              </li>
+              <li class="branch">
+                <span class="branch-label no">否</span>
+                <div class="down down-short" aria-hidden="true"></div>
+                <div class="node node-fail">随机抹消 1 条记录，难度提升</div>
+                <div class="down" aria-hidden="true"></div>
+                <div class="node node-decision"><span>记录是否为 0？</span></div>
+
+                <ul class="branches branches-inner" role="list">
+                  <li class="branch">
+                    <span class="branch-label no">是</span>
+                    <div class="down down-short" aria-hidden="true"></div>
+                    <div class="node node-death">死亡</div>
+                  </li>
+                  <li class="branch">
+                    <span class="branch-label yes">否</span>
+                    <div class="down down-short" aria-hidden="true"></div>
+                    <div class="node node-retry">进入下个月<br><span>（补关 + 新副本）</span></div>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </figure>
+
+        <div class="continue">
+          <a class="button button-primary" href="#reader">开始阅读第一集 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reader section" id="reader" aria-labelledby="reader-title" tabindex="-1">
+      <div class="reader-heading">
+        <p class="section-kicker">七宗罪·神明游戏</p>
+        <h2 id="reader-title">第一集 · 绑定</h2>
+        <p id="reader-count">向下滑动，继续阅读</p>
+      </div>
+      <figure class="episode-video">
+        <video controls playsinline preload="none" poster="comic/ep01/ep01_poster.jpg" width="720" height="1280" aria-label="第一集动态漫视频，约 57 秒，带字幕">
+          <source src="comic/ep01/ep01.mp4" type="video/mp4">
+          你的浏览器不支持视频播放，可以 <a href="comic/ep01/ep01.mp4">直接下载视频</a>。
+        </video>
+        <figcaption>动态漫版 · 约 57 秒 · 无声，带字幕。也可以继续往下逐格阅读。</figcaption>
+      </figure>
+      <ol class="panels" id="panels" role="list" aria-label="第一集漫画"></ol>
+      <noscript><p class="noscript">请启用浏览器脚本后阅读漫画。</p></noscript>
+      <p class="reader-end" id="reader-end">第一集结束</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>灵感工坊出品 · 草稿版</p>
+  </footer>
+
+  <button class="back-top" id="back-top" type="button" hidden>
+    <span aria-hidden="true">↑</span>
+    <span>回到顶部</span>
+  </button>
+</body>
+</html>
